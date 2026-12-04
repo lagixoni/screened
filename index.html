@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Screened</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#eceff2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1d1f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Screened">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23222629%22/%3E%3Crect x=%227%22 y=%229%22 width=%2218%22 height=%223.4%22 rx=%221.7%22 fill=%22%23c84b27%22/%3E%3Crect x=%2210%22 y=%2214.5%22 width=%2212%22 height=%223.4%22 rx=%221.7%22 fill=%22%23c84b27%22/%3E%3Crect x=%2213%22 y=%2220%22 width=%226%22 height=%223.4%22 rx=%221.7%22 fill=%22%23c84b27%22/%3E%3C/svg%3E">
+<style>
+/* VOICE: ruhig, unaufgeregt, klar – wenig Information, viel Luft
+   IDEA: eine Tagesausgabe, die endet – wie ein gedrucktes Programm statt eines Feeds
+   PICTURE: die Videos selbst, groß und ohne Beiwerk; Navigation aus großer, leichter Schrift
+   COLOUR+TYPE: kühles Hellgrau, Anthrazit statt Schwarz, Rostrot nur in Zahlen und einem Button; Helvetica Neue in leichten Schnitten
+   LAYOUT: kleine Labels oben, große Themenliste mit hochgestellten Zahlen, ruhiges Raster, klares Ende */
+:root{color-scheme:light dark;
+--bg:light-dark(#eceff2,#1b1d1f);--panel:light-dark(#f8f9fa,#232628);--pill:light-dark(#e0e4e8,#2d3134);
+--ink:light-dark(#222629,#e4e7ea);--sub:light-dark(#6c757d,#9aa2a9);--dim:light-dark(#a3abb2,#5e666c);
+--line:light-dark(#d9dee2,#33373a);--rust:light-dark(#c84b27,#e0663f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Helvetica Neue','Inter Tight',Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px;border-radius:8px}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.tl{min-height:44px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
+.sub{color:var(--sub);font-size:14px;margin:0}
+.pill{min-height:44px;padding:0 20px;border-radius:999px;background:var(--pill);display:inline-flex;align-items:center;gap:6px;font-size:15px;text-decoration:none}
+.pill.rust{background:var(--rust);color:#fff}
+.pill:disabled{opacity:.5;cursor:default}
+.pill sup{font-size:11px;vertical-align:.7em}
+sup{font-size:.36em;vertical-align:.95em;margin-left:.15em;letter-spacing:0;color:var(--rust)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:30}
+#prog i{display:block;height:100%;width:0;background:var(--rust);transition:width .3s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:10px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+.brand svg{width:16px;height:16px}
+.top nav{display:flex;gap:22px}
+</style>
+<div id="prog" hidden><i></i></div>
+<header class="wrap top">
+  <button class="brand" data-view="today"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="4.5" rx="2.25" fill="#c84b27"/><rect x="8" y="13.75" width="16" height="4.5" rx="2.25" fill="#c84b27"/><rect x="13" y="21.5" width="6" height="4.5" rx="2.25" fill="#c84b27"/></svg>Screened</button>
+  <nav><button class="tl" data-act="open-topics">Interessen</button><button class="tl" data-act="open-settings">Einstellungen</button></nav>
+</header>
+
+<style>
+main.wrap{padding-top:clamp(48px,9vw,110px);padding-bottom:40px}
+.greet{margin:0 0 14px}
+.topics{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:clamp(40px,7vw,80px)}
+.topics button{font-size:clamp(32px,5.2vw,52px);letter-spacing:-.03em;line-height:1.12;color:var(--dim);text-align:left;transition:color .2s}
+.topics button:hover,.topics button[aria-current=true]{color:var(--ink)}
+.topics.many button{font-size:clamp(26px,3.6vw,38px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:44px 22px}
+.card{cursor:pointer;border-radius:16px;outline-offset:6px}
+.card.seen{opacity:.45}
+.th{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--pill)}
+.th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .th img{transform:scale(1.02)}
+.card h3{font-size:17px;letter-spacing:-.01em;line-height:1.3;margin-top:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .sub{margin-top:4px}
+.end{margin-top:clamp(56px,9vw,110px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.end h2{font-size:clamp(24px,3vw,32px);color:var(--sub)}
+.outl{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-direction:column;gap:8px;width:100%}
+.outl li button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;min-height:48px;padding:10px 18px;border-radius:16px;background:var(--panel);text-align:left;font-size:15px}
+.outl li span:last-child{color:var(--sub);font-size:14px;text-align:right;white-space:nowrap}
+@media(max-width:600px){.outl li button{grid-template-columns:minmax(0,1fr);gap:4px}.outl li span:last-child{text-align:left;white-space:normal}}
+.intro{max-width:760px}
+.intro h1{font-size:clamp(30px,4.6vw,46px);letter-spacing:-.03em}
+.steps{list-style:none;counter-reset:s;padding:0;margin:40px 0 0;display:flex;flex-direction:column;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);font-size:15px;color:var(--sub)}
+.steps li::before{content:counter(s);color:var(--rust)}
+.in{display:block;width:100%;min-height:50px;padding:12px 18px;border:0;border-radius:16px;background:var(--panel);font-size:16px}
+textarea.in{min-height:110px;resize:vertical;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer.wrap{margin:0 auto;padding-top:28px;padding-bottom:48px}
+</style>
+<main class="wrap" id="main"></main>
+<footer class="wrap sub">Videos und Videodaten stammen von <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>. Auswahl und Reihenfolge berechnet Screened selbst, Urteile stammen von Claude. Gespeicherte Videodaten werden nach spätestens 30 Tagen gelöscht.</footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:light-dark(rgba(34,38,41,.28),rgba(0,0,0,.55));display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:5vh 18px}
+.sheet{background:var(--bg);width:min(820px,100%);border-radius:22px;overflow:hidden}
+@media(max-width:640px){.ov{padding:0}.sheet{border-radius:0;min-height:100%}}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px clamp(18px,3vw,32px);position:sticky;top:0;background:var(--bg);z-index:2}
+.frame{aspect-ratio:16/9;background:#000}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.frame .alt{position:relative;width:100%;height:100%}
+.frame .alt img{width:100%;height:100%;object-fit:cover;opacity:.6}
+.frame .alt a{position:absolute;inset:0;margin:auto;width:max-content;height:46px}
+.pb{padding:28px clamp(18px,3vw,32px) 40px}
+.pb h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.025em}
+.pb>.sub{margin-top:8px}
+.pb .row{margin:24px 0 0}
+.rv{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.rv .read{font-size:clamp(20px,2.6vw,24px);letter-spacing:-.015em;line-height:1.35;margin:10px 0 16px}
+.rv ul{margin:12px 0 0;padding-left:18px;color:var(--sub);font-size:15px}
+.rv details,.pb details{margin-top:16px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--sub);list-style:none}
+summary::-webkit-details-marker{display:none}
+.desc{white-space:pre-wrap;font-size:15px;color:var(--sub);overflow-wrap:anywhere;max-height:420px;overflow-y:auto}
+.warn{color:var(--rust)}
+.grp{margin-top:36px}
+.grp>.sub:first-child{margin-bottom:12px}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:14px;color:var(--sub);margin:0 0 6px 4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 12px}
+select.in{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 17px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--rust);flex:none}
+.tp{padding:22px 0;border-top:1px solid var(--line)}
+.tp .tn{width:100%;border:0;background:none;font-size:clamp(24px,3.4vw,30px);letter-spacing:-.025em;padding:4px 0;margin-bottom:12px}
+.chl{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.chl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 6px 4px 18px;border-radius:14px;background:var(--panel);font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;max-width:min(560px,92vw);font-size:15px;text-align:center}
+</style>
+<div class="ov" id="pl" hidden role="dialog" aria-modal="true" aria-label="Video"><div class="sheet" id="plc"></div></div>
+<div class="ov" id="dlg" hidden role="dialog" aria-modal="true"><div class="sheet" id="dlgc"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const LS='screened.v1';
+const T=(name,queries,exclude)=>({id:'t'+Math.random().toString(36).slice(2,8),name,queries,exclude,on:true});
+const DEF={keys:{yt:''},
+ set:{langs:'de, en',len:'both',minMin:4,ageMo:60,strict:'normal',synth:false,exclude:'reaction, prank, tier list, asmr',hideAvoid:true,perQ:20,ttlH:24,edN:12},
+ topics:[
+  T('Szenografie',['scenography exhibition design','Ausstellungsgestaltung Museum','museum exhibition design process'],[]),
+  T('Räumliches Erzählen',['spatial storytelling installation','experiential design immersive installation'],[]),
+  T('Nachhaltig gestalten',['sustainable architecture materials','circular design','nachhaltiges Bauen Lehm Holz'],[]),
+  T('Kultur & Geschichte',['archaeology documentary','Kulturgeschichte Dokumentation'],[]),
+  T('Natur',['ecology documentary','Natur Dokumentation Ökologie'],['relaxing music','screensaver']),
+  T('Motion & CGI',['Cinema 4D breakdown','TouchDesigner installation tutorial'],[])],
+ blocked:{},trusted:{},seen:{},cache:{},chans:{},reviews:{},edition:null,quota:{day:'',used:0}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function load(){try{const r=JSON.parse(localStorage.getItem(LS));if(r&&typeof r==='object'){const o=clone(DEF);Object.assign(o,r);o.set=Object.assign({},DEF.set,r.set||{});o.keys=Object.assign({},DEF.keys,r.keys||{});return o}}catch(e){}return clone(DEF)}
+let S=load();
+{const lim=Date.now()-30*864e5;for(const k of Object.keys(S.cache))if(!(S.cache[k].at>lim))delete S.cache[k];for(const k of Object.keys(S.chans))if(!(S.chans[k].at>lim))delete S.chans[k]}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){S.cache={};try{localStorage.setItem(LS,JSON.stringify(S))}catch(_){}toast('Der Speicher war voll – die Videoliste wurde geleert.')}}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const th3=n=>String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'’');
+const mins=s=>{const m=Math.round((+s||0)/60);return m>=60?`${Math.floor(m/60)} Std. ${m%60} Min.`:`${m} Min.`};
+const isFile=location.protocol==='file:';
+let toastT;
+function toast(m,ms=3800){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,ms)}
+function parseDur(iso){const m=/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(iso||'')||[];return (+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0)}
+function spend(n){if(S.quota.day!==today())S.quota={day:today(),used:0};S.quota.used+=n}
+function greeting(){const h=new Date().getHours();return h<5?'Gute Nacht':h<11?'Guten Morgen':h<17?'Guten Tag':h<22?'Guten Abend':'Gute Nacht'}
+const dateStr=()=>new Date().toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'});
+
+/* ---------- YouTube ---------- */
+const YTMSG={quotaExceeded:'Das Tageskontingent der YouTube-API ist aufgebraucht. Morgen geht es weiter.',keyInvalid:'Der YouTube-Schlüssel ist ungültig.',accessNotConfigured:'Die „YouTube Data API v3“ ist für diesen Schlüssel noch nicht aktiviert.',ipRefererBlocked:'Der Schlüssel ist auf eine andere Webadresse beschränkt.',commentsDisabled:'Kommentare sind bei diesem Video deaktiviert.'};
+async function yt(path,params,cost){
+ if(!S.keys.yt)throw new Error('Bitte zuerst einen YouTube-Schlüssel hinterlegen.');
+ const u=new URL('https://www.googleapis.com/youtube/v3/'+path);
+ for(const [k,v] of Object.entries(params))if(v!==undefined&&v!=='')u.searchParams.set(k,v);
+ u.searchParams.set('key',S.keys.yt);spend(cost);
+ const r=await fetch(u);const j=await r.json().catch(()=>({}));
+ if(!r.ok){const reason=j.error?.errors?.[0]?.reason||j.error?.status||'';const e=new Error(YTMSG[reason]||j.error?.message||('YouTube antwortet mit Fehler '+r.status));e.reason=reason;throw e}
+ return j;
+}
+function queriesCost(topics){const d=S.set.len==='both'?2:1;return topics.filter(t=>t.on).reduce((a,t)=>a+t.queries.length*d*100+3,0)}
+async function loadTopic(t,tick){
+ const s=S.set;const langs=list(s.langs);
+ const after=s.ageMo>0?new Date(Date.now()-s.ageMo*30.44*864e5).toISOString():undefined;
+ const durs=s.len==='both'?['medium','long']:[s.len];
+ const hits=new Map();
+ for(const q of t.queries){for(const d of durs){
+  const j=await yt('search',{part:'snippet',type:'video',q,maxResults:s.perQ,videoDuration:d,relevanceLanguage:langs.length===1?langs[0]:'',publishedAfter:after,videoEmbeddable:'true',order:'relevance'},100);
+  for(const it of j.items||[]){const id=it.id?.videoId;if(id&&it.snippet?.liveBroadcastContent==='none')hits.set(id,(hits.get(id)||0)+1)}
+  tick();
+ }}
+ const ids=[...hits.keys()],items=[];
+ for(let i=0;i<ids.length;i+=50){
+  const j=await yt('videos',{part:'snippet,contentDetails,statistics,status',id:ids.slice(i,i+50).join(','),maxResults:50},1);
+  for(const v of j.items||[]){const sn=v.snippet||{},st=v.statistics||{};
+   items.push({id:v.id,t:sn.title||'',d:(sn.description||'').slice(0,2500),ch:sn.channelId,cn:sn.channelTitle||'',pub:sn.publishedAt,dur:parseDur(v.contentDetails?.duration),v:+st.viewCount||0,l:+st.likeCount||0,c:+st.commentCount||0,synth:!!v.status?.containsSyntheticMedia,lang:(sn.defaultAudioLanguage||sn.defaultLanguage||'').toLowerCase(),hits:hits.get(v.id)||1})}
+ }
+ const need=[...new Set(items.map(v=>v.ch))].filter(c=>c&&!(S.chans[c]&&Date.now()-S.chans[c].at<7*864e5));
+ for(let i=0;i<need.length;i+=50){
+  const j=await yt('channels',{part:'snippet,statistics',id:need.slice(i,i+50).join(','),maxResults:50},1);
+  for(const c of j.items||[])S.chans[c.id]={subs:c.statistics?.hiddenSubscriberCount?null:+c.statistics?.subscriberCount||0,vids:+c.statistics?.videoCount||0,created:Date.parse(c.snippet?.publishedAt)||0,country:c.snippet?.country||'',at:Date.now()};
+ }
+ S.cache[t.id]={at:Date.now(),items};save();
+}
+let busy=false,progText='';
+async function refresh(force,onlyId){
+ if(busy)return;if(!S.keys.yt){render();return}
+ const todo=S.topics.filter(t=>t.on&&t.queries.length&&(onlyId?t.id===onlyId:(force||!S.cache[t.id]||Date.now()-S.cache[t.id].at>S.set.ttlH*36e5)));
+ if(!todo.length){render();return}
+ busy=true;const total=todo.reduce((a,t)=>a+t.queries.length*(S.set.len==='both'?2:1),0);let done=0;
+ const p=$('#prog');p.hidden=false;
+ const tick=()=>{done++;p.firstChild.style.width=Math.round(done/total*100)+'%';progText=`Suche läuft · ${done} von ${total}`;const g=$('#greet');if(g)g.textContent=progText};
+ progText='Suche läuft';render();
+ try{for(const t of todo)await loadTopic(t,tick)}
+ catch(e){toast(e.message,7000)}
+ finally{busy=false;progText='';p.hidden=true;p.firstChild.style.width='0';save();render()}
+}
+
+/* ---------- Filter & Bewertung ---------- */
+const CB=[[/you won'?t believe/i,2],[/\bshock(ing|ed)?\b/i,2],[/\binsane\b/i,2],[/\bcrazy\b/i,1],[/gone wrong/i,2],[/\bexposed\b/i,2],[/\bdestroy(s|ed)\b/i,2],[/the truth about/i,2],[/nobody (tells|talks)/i,2],[/don'?t want you to/i,2],[/changes? everything/i,2],[/must watch/i,2],[/\bhacks?\b/i,1],[/du wirst nicht glauben/i,2],[/schockier/i,2],[/\bkrass\b/i,1],[/unfassbar/i,1],[/niemand (sagt|redet|spricht)/i,2],[/die wahrheit über/i,2],[/eskaliert/i,2],[/\bwahnsinn/i,1],[/\?!|!\?/,1]];
+function clickbait(t){let sc=0;const h=[];
+ for(const [rx,w] of CB)if(rx.test(t)){sc+=w;h.push(t.match(rx)[0].trim())}
+ const L=t.match(/\p{L}/gu)||[],U=t.match(/\p{Lu}/gu)||[];
+ if(L.length>12&&U.length/L.length>.5){sc+=2;h.push('Versalien')}
+ else if((t.match(/\b\p{Lu}{4,}\b/gu)||[]).length>=2){sc+=1;h.push('Versalien')}
+ if((t.match(/!/g)||[]).length>=2){sc+=1;h.push('!!')}
+ const em=(t.match(/\p{Extended_Pictographic}/gu)||[]).length;if(em){sc+=em>=3?2:1;h.push('Emojis')}
+ return {score:sc,hits:[...new Set(h)].slice(0,3)}}
+const AIRX=/\b(ai[- ]generated|ai voice|ai narrat\w*|text[- ]to[- ]speech|ki[- ]generiert\w*|mit ki erstellt|made with ai|created (with|using) ai|midjourney|elevenlabs|invideo|pictory)\b/i;
+function aiScore(v,ch){let sc=0;const h=[];
+ if(AIRX.test(v.t+' '+v.d)){sc+=3;h.push('KI-Werkzeuge erwähnt')}
+ if(ch.created){const age=(Date.now()-ch.created)/864e5,rate=ch.vids/Math.max(age,1);
+  if(age<365&&rate>1){sc+=2;h.push('neuer Kanal, sehr viele Uploads')}else if(rate>3){sc+=2;h.push('sehr viele Uploads')}
+  if(age<180){sc+=1;h.push('sehr junger Kanal')}}
+ if(ch.subs!=null&&ch.subs<1000&&ch.vids>300){sc+=1;h.push('viele Videos, kaum Abos')}
+ if(v.v>5000&&v.l/v.v<.004){sc+=1;h.push('kaum Likes')}
+ return {score:sc,hits:h}}
+function judge(v,t){
+ const s=S.set,why=[],ch=S.chans[v.ch]||{},trusted=!!S.trusted[v.ch],rv=S.reviews[v.id];
+ const txt=(v.t+' '+v.d).toLowerCase();
+ if(S.blocked[v.ch])why.push('Kanal ausgeblendet');
+ if(v.dur<s.minMin*60)why.push(v.dur<=180?'Short':'zu kurz');
+ else if(/#shorts?\b/.test(txt))why.push('Short');
+ const ex=[...list(s.exclude),...(t.exclude||[])].map(x=>x.toLowerCase());
+ const hit=ex.find(w=>txt.includes(w));if(hit)why.push(`enthält „${hit}“`);
+ const langs=list(s.langs).map(x=>x.toLowerCase());
+ if(langs.length&&v.lang&&!langs.some(l=>v.lang.startsWith(l)))why.push('andere Sprache');
+ const cb=clickbait(v.t),ai=aiScore(v,ch);
+ const th={locker:[5,4],normal:[3,3],streng:[2,2]}[s.strict]||[3,3];
+ if(v.synth&&!s.synth)why.push('als KI-generiert gekennzeichnet');
+ if(!trusted){if(cb.score>=th[0])why.push('Clickbait');if(ai.score>=th[1])why.push('KI-Verdacht')}
+ if(rv&&rv.urteil==='meiden'&&s.hideAvoid)why.push('Claude rät ab');
+ const lr=v.v?v.l/v.v:0,cr=v.v?v.c/v.v:0;
+ const eng=Math.min(1,lr/.04)*.7+Math.min(1,cr/.004)*.3;
+ const reach=Math.min(1,Math.log10(v.v+1)/6),depth=Math.min(1,v.dur/1800);
+ const ageY=ch.created?(Date.now()-ch.created)/3.156e10:0;
+ const cred=Math.min(1,Math.log10((ch.subs||0)+1)/6)*(ageY>2?1:.75);
+ const rec=Math.exp(-(Date.now()-Date.parse(v.pub))/6.3e10);
+ let sc=.32*eng+.18*reach+.15*depth+.17*cred+.1*rec+.08*Math.min(1,(v.hits-1)/2)-.05*cb.score-.06*ai.score;
+ if(trusted)sc+=.4;if(rv)sc+=({sehenswert:.35,okay:.05,meiden:-.5})[rv.urteil]||0;
+ return {why,sc,cb,ai,trusted,rv,ch}}
+
+/* ---------- Darstellung ---------- */
+let view='today',showOut=false;const VID=new Map();
+function card(v){const id=esc(v.id),rv=S.reviews[v.id];
+ return `<article class="card${S.seen[v.id]?' seen':''}" data-open="${id}" tabindex="0" role="button" aria-label="${esc(v.t)}">
+ <div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""></div>
+ <h3>${esc(v.t)}</h3><p class="sub">${esc(v.cn)} · ${mins(v.dur)}${rv?` · Claude: ${esc(rv.urteil)}`:''}</p></article>`}
+function capPerChannel(arr,n){const c={},a=[],b=[];for(const x of arr){c[x.v.ch]=(c[x.v.ch]||0)+1;(c[x.v.ch]<=n?a:b).push(x)}return a.concat(b)}
+function buildEdition(per){
+ const N=S.set.edN,max=Math.max(2,Math.ceil(N/Math.max(1,per.length))+1);
+ const cand=per.flatMap(p=>p.kept.map(x=>({x,tid:p.t.id}))).filter(o=>!S.seen[o.x.v.id]).sort((a,b)=>b.x.j.sc-a.x.j.sc);
+ const ids=[],chs=new Set(),tc={};
+ for(const {x,tid} of cand){if(ids.includes(x.v.id)||chs.has(x.v.ch)||(tc[tid]||0)>=max)continue;ids.push(x.v.id);chs.add(x.v.ch);tc[tid]=(tc[tid]||0)+1;if(ids.length>=N)break}
+ return ids}
+
+function welcome(){return `<section class="intro">
+ <h1>Willkommen. Screened zeigt dir jeden Tag eine kleine Auswahl an YouTube-Videos zu deinen Themen – ruhig, ohne Shorts und ohne Clickbait.</h1>
+ <ol class="steps">
+  <li><span>Auf <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> ein Projekt anlegen.</span></li>
+  <li><span>Unter „APIs &amp; Dienste“ die YouTube Data API v3 aktivieren.</span></li>
+  <li><span>Unter „Anmeldedaten“ einen API-Schlüssel erstellen und auf diese Webadresse beschränken.</span></li>
+  <li><span>Den Schlüssel hier einfügen. Er bleibt nur auf diesem Gerät.</span></li></ol>
+ <form id="wf" style="margin-top:32px;max-width:520px"><input class="in" id="wk" autocomplete="off" spellcheck="false" placeholder="YouTube-API-Schlüssel" aria-label="YouTube-API-Schlüssel">
+ <div class="row" style="margin-top:12px"><button class="pill rust">Starten</button></div></form></section>`}
+
+function render(){
+ VID.clear();const m=$('#main');
+ if(!S.keys.yt){m.innerHTML=welcome();return}
+ const active=S.topics.filter(t=>t.on);
+ const per=active.map(t=>{const items=(S.cache[t.id]?.items)||[];const kept=[],out=[];
+  for(const v of items){const j=judge(v,t);if(!VID.has(v.id))VID.set(v.id,{v,t});(j.why.length?out:kept).push({v,j})}
+  kept.sort((a,b)=>b.j.sc-a.j.sc);return {t,kept:capPerChannel(kept,2),out}});
+ const hasData=per.some(p=>S.cache[p.t.id]);
+ if(hasData&&(!S.edition||S.edition.day!==today()||!S.edition.ids.length)){S.edition={day:today(),ids:buildEdition(per)};save()}
+ const keptIds=new Set(per.flatMap(p=>p.kept.map(x=>x.v.id)));
+ const ed=(S.edition?.ids||[]).filter(id=>keptIds.has(id)).map(id=>VID.get(id).v);
+ if(view!=='today'&&!active.some(t=>t.id===view))view='today';
+ const navs=[`<button data-view="today" aria-current="${view==='today'}">Heute<sup>${ed.length}</sup></button>`,...per.map(p=>`<button data-view="${esc(p.t.id)}" aria-current="${view===p.t.id}">${esc(p.t.name)}<sup>${p.kept.length}</sup></button>`)];
+ let h=`<p class="sub greet" id="greet">${esc(progText||`${greeting()} · ${dateStr()}`)}</p><nav class="topics${navs.length>8?' many':''}" aria-label="Ausgabe und Themen">${navs.join('')}</nav>`;
+ let vids,outs;
+ if(view==='today'){vids=ed;const om=new Map();for(const p of per)for(const x of p.out)if(!keptIds.has(x.v.id))om.set(x.v.id,x);outs=[...om.values()]}
+ else{const p=per.find(p=>p.t.id===view);vids=p.kept.map(x=>x.v);outs=p.out}
+ if(!hasData)h+=busy?'':`<div class="end" style="margin-top:0"><h2>Noch keine Videos geladen.</h2><button class="pill rust" data-act="refresh">Jetzt laden</button></div>`;
+ else{
+  h+=vids.length?`<section class="grid">${vids.map(card).join('')}</section>`:'';
+  h+=`<div class="end"><h2>${view==='today'?(vids.length?'Das war die Ausgabe für heute. Morgen gibt es eine neue.':'Heute ist nichts Neues dabei.'):(vids.length?'Das sind alle Videos zu diesem Thema.':'Zu diesem Thema hat nichts die Filter passiert.')}</h2>
+  ${outs.length?`<button class="tl sub" data-act="toggle-out" aria-expanded="${showOut}">${showOut?'Aussortierte ausblenden':`${outs.length} aussortierte Videos anzeigen`}</button>`:''}
+  ${showOut&&outs.length?`<ul class="outl">${outs.slice(0,150).map(x=>`<li><button data-open="${esc(x.v.id)}"><span>${esc(x.v.t)}</span><span>${esc(x.j.why.join(', '))}</span></button></li>`).join('')}</ul>`:''}</div>`}
+ m.innerHTML=h;
+}
+
+/* ---------- Player ---------- */
+let cur=null,redo=false;
+function checkBlock(v){return `<div class="row"><button class="pill rust" data-act="copy-prompt" id="cpb"${v.comments?'':' disabled'}>Mit Claude prüfen</button><a class="pill" href="https://claude.ai/new" target="_blank" rel="noopener">Claude öffnen ↗</a></div>
+ <p class="sub" style="margin-top:12px">Kopiert einen Prüfauftrag, den du in Claude einfügst. Claude sieht Beschreibung, Kanal und Kommentare, nicht das Video selbst.</p>
+ <details><summary>Claudes Antwort einfügen</summary><textarea class="in" id="ans" placeholder="Ganze Antwort hier einfügen"></textarea><div class="row" style="margin-top:10px"><button class="pill" data-act="apply-answer">Übernehmen</button></div></details>`}
+function reviewHtml(v){const r=S.reviews[v.id];
+ if(!r||redo)return `<div class="rv" id="rvbox">${checkBlock(v)}</div>`;
+ const src=(r.quellen||[]).filter(u=>/^https:\/\//.test(u)).slice(0,4);
+ return `<div class="rv" id="rvbox"><p class="sub">Claude: ${esc(r.urteil)}</p><p class="read">${esc(r.kurz)}</p>
+ <p class="sub">Substanz ${r.substanz} · Glaubwürdigkeit ${r.glaubwuerdigkeit} · Clickbait ${r.clickbait} · KI-Verdacht ${r.ki_verdacht}</p>
+ ${(r.hinweise||[]).length?`<ul>${r.hinweise.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${src.length?`<p class="sub" style="margin-top:12px">${src.map(u=>{try{return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname)}</a>`}catch(_){return ''}}).join(' · ')}</p>`:''}
+ <p class="sub" style="margin-top:12px">Einschätzung von Claude, nicht von YouTube. <button class="tl" style="min-height:0;text-decoration:underline" data-act="redo">Neu prüfen</button></p></div>`}
+function openPlayer(id){const e=VID.get(id);if(!e)return;const {v,t}=e;cur=v;redo=false;
+ const j=judge(v,t);S.seen[v.id]=Date.now();save();
+ const yurl='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);
+ const year=v.pub?new Date(v.pub).getFullYear():'';
+ const frame=isFile?`<div class="alt"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt=""><a class="pill rust" href="${yurl}" target="_blank" rel="noopener">Auf YouTube ansehen</a></div>`
+  :`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0&playsinline=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+ $('#plc').innerHTML=`<div class="sbar"><button class="tl" data-act="close">← Zurück</button><a class="tl" href="${yurl}" target="_blank" rel="noopener">YouTube ↗</a></div>
+ <div class="frame">${frame}</div><div class="pb">
+ <h2>${esc(v.t)}</h2><p class="sub">${esc(v.cn)} · ${mins(v.dur)} · ${year}</p>
+ ${j.why.length?`<p class="sub warn" style="margin-top:8px">Aussortiert: ${esc(j.why.join(', '))}</p>`:''}
+ <div class="row"><button class="pill" data-act="trust">${j.trusted?'Nicht mehr bevorzugen':'Kanal bevorzugen'}</button><button class="pill" data-act="block">${S.blocked[v.ch]?'Kanal wieder zeigen':'Kanal ausblenden'}</button></div>
+ ${reviewHtml(v)}
+ <details><summary>Beschreibung</summary><div class="desc">${esc(v.d||'Keine Beschreibung.')}</div></details></div>`;
+ $('#pl').hidden=false;document.body.style.overflow='hidden';$('#pl .sbar .tl').focus();
+ loadComments(v);
+}
+function closeAll(){$('#plc').innerHTML='';$('#pl').hidden=true;$('#dlg').hidden=true;document.body.style.overflow='';cur=null;render()}
+
+/* ---------- Prüfauftrag für Claude ---------- */
+async function loadComments(v){
+ if(v.comments)return;
+ try{const j=await yt('commentThreads',{part:'snippet',videoId:v.id,maxResults:25,order:'relevance',textFormat:'plainText'},1);
+  v.comments=(j.items||[]).map(i=>{const c=i.snippet.topLevelComment.snippet;return `(${c.likeCount} Likes) ${String(c.textDisplay||'').replace(/\s+/g,' ').slice(0,400)}`})}
+ catch(e){v.comments=['Kommentare nicht verfügbar: '+e.message]}
+ if(cur===v){const b=$('#cpb');if(b)b.disabled=false}
+}
+function buildPrompt(v){const ch=S.chans[v.ch]||{};
+ return `Bitte prüfe dieses YouTube-Video für mich. Ich nutze YouTube ohne Empfehlungsalgorithmus und will nur Videos sehen, die wirklich wissenswert und korrekt sind. Du siehst das Video nicht, nur die Daten unten – sag klar, wenn die Datenlage dünn ist.
+
+Prüfe bitte:
+- Substanz: Lernt man etwas, oder ist es heiße Luft?
+- Glaubwürdigkeit: Prüfe den Kanal und zentrale Aussagen gern per Websuche.
+- Fehler: Weisen Kommentare auf sachliche Fehler hin?
+- Clickbait und Verdacht auf KI-generierte Massenware (generischer Kanal, synthetische Stimme, Kommentare, die das bemerken).
+
+Antworte kurz auf Deutsch und hänge ganz am Ende dieses JSON an (ohne Codeblock):
+{"urteil":"sehenswert|okay|meiden","substanz":0-10,"glaubwuerdigkeit":0-10,"clickbait":0-10,"ki_verdacht":0-10,"kurz":"zwei Sätze: worum es geht und ob es sich lohnt","hinweise":["kurze Punkte"],"quellen":["geprüfte URLs"]}
+
+VIDEO
+Titel: ${v.t}
+Link: https://www.youtube.com/watch?v=${v.id}
+Kanal: ${v.cn}${ch.subs!=null?` · ${ch.subs} Abos`:''}${ch.vids?` · ${ch.vids} Videos`:''}${ch.created?` · seit ${new Date(ch.created).toISOString().slice(0,10)}`:''}${ch.country?` · Land ${ch.country}`:''}
+Veröffentlicht: ${(v.pub||'').slice(0,10)} · Dauer ${Math.round(v.dur/60)} Min. · ${v.v} Aufrufe · ${v.l} Likes · ${v.c} Kommentare
+Vom Kanal als KI-generiert gekennzeichnet: ${v.synth?'ja':'nein'}
+
+BESCHREIBUNG
+${v.d||'(leer)'}
+
+MEISTGELIKTE KOMMENTARE
+${(v.comments||[]).join('\n')||'(keine)'}`}
+async function copyPrompt(){const v=cur;if(!v)return;const t=buildPrompt(v);
+ try{await navigator.clipboard.writeText(t);toast('Kopiert. Jetzt in Claude einfügen.')}
+ catch(_){const a=$('#ans');if(a){a.closest('details').open=true;a.value=t;a.select()}toast('Bitte den markierten Text manuell kopieren und das Feld danach leeren.',7000)}}
+function applyAnswer(){const v=cur;if(!v)return;const text=($('#ans')?.value||'');
+ let out=null;const end=text.lastIndexOf('}');
+ for(let i=text.lastIndexOf('{');i>=0&&!out;i=i>0?text.lastIndexOf('{',i-1):-1){try{const o=JSON.parse(text.slice(i,end+1));if(o&&o.urteil)out=o}catch(_){}}
+ if(!out){toast('In der Antwort fehlt das Urteil am Ende. Bitte die ganze Antwort einfügen.',7000);return}
+ const n=x=>Math.max(0,Math.min(10,Math.round(+x||0)));const u=String(out.urteil).toLowerCase();
+ S.reviews[v.id]={urteil:['sehenswert','okay','meiden'].find(x=>u.includes(x))||'okay',substanz:n(out.substanz),glaubwuerdigkeit:n(out.glaubwuerdigkeit),clickbait:n(out.clickbait),ki_verdacht:n(out.ki_verdacht),kurz:String(out.kurz||'').slice(0,600),hinweise:(Array.isArray(out.hinweise)?out.hinweise:[]).map(String).slice(0,5),quellen:(Array.isArray(out.quellen)?out.quellen:[]).map(String),at:new Date().toISOString()};
+ redo=false;save();$('#rvbox').outerHTML=reviewHtml(v);toast('Übernommen.')}
+
+/* ---------- Interessen ---------- */
+const topicRow=t=>`<div class="tp" data-id="${esc(t.id)}"><input class="tn" value="${esc(t.name)}" aria-label="Name des Themas">
+ <label class="fld"><span>Suchbegriffe, einer pro Zeile</span><textarea class="in tq">${esc(t.queries.join('\n'))}</textarea></label>
+ <label class="fld"><span>Ausschließen, mit Komma getrennt</span><input class="in tx" value="${esc((t.exclude||[]).join(', '))}"></label>
+ <div class="row" style="justify-content:space-between"><label class="chk"><input type="checkbox" class="ton"${t.on?' checked':''}> Aktiv</label><button type="button" class="tl" data-del>Entfernen</button></div></div>`;
+function openTopics(){
+ $('#dlgc').innerHTML=`<div class="sbar"><button class="tl" data-act="close">Abbrechen</button><button class="tl" data-act="save-topics">Speichern</button></div>
+ <div class="pb"><h2>Interessen</h2><p class="sub" id="cost" style="margin-top:8px"></p><div id="tps" style="margin-top:28px">${S.topics.map(topicRow).join('')}</div>
+ <div class="row" style="margin-top:8px"><button type="button" class="pill" data-act="add-topic">Thema hinzufügen</button></div></div>`;
+ $('#dlg').hidden=false;document.body.style.overflow='hidden';costHint()}
+function readTopics(){return [...document.querySelectorAll('#tps .tp')].map(f=>({id:f.dataset.id,name:f.querySelector('.tn').value.trim()||'Ohne Namen',on:f.querySelector('.ton').checked,queries:f.querySelector('.tq').value.split('\n').map(x=>x.trim()).filter(Boolean),exclude:list(f.querySelector('.tx').value)}))}
+function costHint(){const c=$('#cost');if(c)c.textContent=`Ein Neuladen braucht etwa ${th3(queriesCost(readTopics()))} von 10’000 Einheiten pro Tag.`}
+
+/* ---------- Einstellungen ---------- */
+function openSettings(){const s=S.set;
+ const opt=(v,l,c)=>`<option value="${v}"${String(c)===String(v)?' selected':''}>${l}</option>`;
+ const sel=(name,label,opts)=>`<label class="fld"><span>${label}</span><select class="in" name="${name}">${opts}</select></label>`;
+ const chl=(o,kind)=>Object.keys(o).length?`<ul class="chl">${Object.entries(o).map(([id,n])=>`<li><span>${esc(n)}</span><button type="button" class="tl" data-unlist="${kind}" data-ch="${esc(id)}">Entfernen</button></li>`).join('')}</ul>`:'<p class="sub">Keine.</p>';
+ const q=S.quota.day===today()?S.quota.used:0;
+ $('#dlgc').innerHTML=`<div class="sbar"><button class="tl" data-act="close">Abbrechen</button><button class="tl" data-act="save-settings">Speichern</button></div>
+ <form class="pb" id="sf"><h2>Einstellungen</h2>
+ <div class="grp"><p class="sub">Ausgabe</p>
+ <div class="cols">${sel('edN','Videos pro Ausgabe',opt(8,'8',s.edN)+opt(12,'12',s.edN)+opt(15,'15',s.edN)+opt(20,'20',s.edN))}${sel('ttlH','Neu suchen nach',opt(12,'12 Stunden',s.ttlH)+opt(24,'1 Tag',s.ttlH)+opt(72,'3 Tagen',s.ttlH)+opt(168,'1 Woche',s.ttlH))}</div>
+ <div class="row"><button type="button" class="pill" data-act="refresh-now">Jetzt neu suchen</button><button type="button" class="pill" data-act="new-edition">Ausgabe neu zusammenstellen</button></div></div>
+ <div class="grp"><p class="sub">Filter</p>
+ <div class="cols"><label class="fld"><span>Sprachen</span><input class="in" name="langs" value="${esc(s.langs)}"></label>
+ ${sel('len','Länge',opt('both','ab 4 Minuten',s.len)+opt('medium','4 bis 20 Minuten',s.len)+opt('long','über 20 Minuten',s.len))}
+ <label class="fld"><span>Mindestdauer in Minuten</span><input class="in" name="minMin" type="number" min="0" max="120" value="${s.minMin}"></label>
+ ${sel('ageMo','Höchstens so alt',opt(12,'1 Jahr',s.ageMo)+opt(24,'2 Jahre',s.ageMo)+opt(60,'5 Jahre',s.ageMo)+opt(0,'egal',s.ageMo))}
+ ${sel('strict','Strenge',opt('locker','locker',s.strict)+opt('normal','normal',s.strict)+opt('streng','streng',s.strict))}
+ ${sel('perQ','Treffer pro Suchbegriff',opt(10,'10',s.perQ)+opt(20,'20',s.perQ)+opt(35,'35',s.perQ)+opt(50,'50',s.perQ))}</div>
+ <label class="fld"><span>Immer ausschließen</span><input class="in" name="exclude" value="${esc(s.exclude)}"></label>
+ <label class="chk"><input type="checkbox" name="synth"${s.synth?' checked':''}> Als KI-generiert gekennzeichnete Videos zeigen</label>
+ <label class="chk"><input type="checkbox" name="hideAvoid"${s.hideAvoid?' checked':''}> Videos ausblenden, von denen Claude abrät</label></div>
+ <div class="grp"><p class="sub">Kanäle, die du bevorzugst</p>${chl(S.trusted,'trusted')}</div>
+ <div class="grp"><p class="sub">Kanäle, die du ausgeblendet hast</p>${chl(S.blocked,'blocked')}</div>
+ <div class="grp"><p class="sub">YouTube-Schlüssel</p><input class="in" name="yt" value="${esc(S.keys.yt)}" autocomplete="off" spellcheck="false" aria-label="YouTube-Schlüssel">
+ <p class="sub" style="margin-top:8px">Bleibt nur auf diesem Gerät. Heute verbraucht: etwa ${th3(q)} von 10’000 Einheiten.</p></div>
+ <div class="grp"><p class="sub">Auf ein anderes Gerät übertragen (ohne Schlüssel)</p><textarea class="in" id="ie" spellcheck="false"></textarea>
+ <div class="row" style="margin-top:10px"><button type="button" class="pill" data-act="export">Kopieren</button><button type="button" class="pill" data-act="import">Einfügen</button><button type="button" class="pill" data-act="clear">Alles zurücksetzen</button></div></div>
+ </form>`;
+ $('#ie').value=JSON.stringify({set:S.set,topics:S.topics,trusted:S.trusted,blocked:S.blocked});
+ $('#dlg').hidden=false;document.body.style.overflow='hidden'}
+function saveSettings(){const f=$('#sf');const g=n=>f.elements[n];
+ const key=JSON.stringify([S.set.langs,S.set.len,S.set.ageMo,S.set.perQ]);const oldN=S.set.edN;
+ S.keys.yt=g('yt').value.trim();
+ Object.assign(S.set,{langs:g('langs').value,len:g('len').value,minMin:Math.max(0,+g('minMin').value||0),ageMo:+g('ageMo').value,strict:g('strict').value,perQ:+g('perQ').value,ttlH:+g('ttlH').value,exclude:g('exclude').value,synth:g('synth').checked,hideAvoid:g('hideAvoid').checked,edN:+g('edN').value});
+ if(S.set.edN!==oldN)S.edition=null;
+ save();closeAll();if(key!==JSON.stringify([S.set.langs,S.set.len,S.set.ageMo,S.set.perQ]))toast('Die neuen Suchkriterien gelten ab der nächsten Suche.')}
+
+/* ---------- Ereignisse ---------- */
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('[data-act],[data-open],[data-view],[data-del],[data-unlist]');if(!a)return;
+ if(a.dataset.open){openPlayer(a.dataset.open);return}
+ if(a.dataset.view){if(!$('#pl').hidden||!$('#dlg').hidden)closeAll();view=a.dataset.view;showOut=false;render();scrollTo({top:0,behavior:'smooth'});return}
+ if(a.hasAttribute('data-del')){a.closest('.tp').remove();costHint();return}
+ if(a.dataset.unlist){delete S[a.dataset.unlist][a.dataset.ch];save();a.closest('li').remove();return}
+ const act=a.dataset.act;
+ if(act==='refresh')refresh(true);
+ else if(act==='open-topics')openTopics();
+ else if(act==='open-settings')openSettings();
+ else if(act==='close')closeAll();
+ else if(act==='toggle-out'){showOut=!showOut;render()}
+ else if(act==='add-topic'){$('#tps').insertAdjacentHTML('beforeend',topicRow(T('Neues Thema',[],[])));const l=$('#tps').lastElementChild;l.querySelector('.tn').select();l.scrollIntoView({block:'center'})}
+ else if(act==='save-topics'){const nt=readTopics();const old=new Map(S.topics.map(t=>[t.id,JSON.stringify(t.queries)]));
+  for(const t of nt)if(old.get(t.id)!==JSON.stringify(t.queries))delete S.cache[t.id];
+  const ids=new Set(nt.map(t=>t.id));for(const k of Object.keys(S.cache))if(!ids.has(k))delete S.cache[k];
+  S.topics=nt;save();closeAll();refresh(false)}
+ else if(act==='save-settings')saveSettings();
+ else if(act==='refresh-now'){closeAll();refresh(true)}
+ else if(act==='new-edition'){S.edition=null;save();closeAll();view='today';render();toast('Neue Ausgabe zusammengestellt.')}
+ else if(act==='copy-prompt')copyPrompt();
+ else if(act==='apply-answer')applyAnswer();
+ else if(act==='redo'){redo=true;$('#rvbox').outerHTML=reviewHtml(cur)}
+ else if(act==='trust'||act==='block'){const v=cur;const o=act==='trust'?S.trusted:S.blocked;if(o[v.ch])delete o[v.ch];else o[v.ch]=v.cn;save();
+  toast(act==='trust'?(o[v.ch]?'Kanal wird bevorzugt.':'Kanal nicht mehr bevorzugt.'):(o[v.ch]?'Kanal ausgeblendet.':'Kanal wird wieder gezeigt.'));
+  if(act==='block'&&o[v.ch])closeAll();else{const b=a;b.textContent=act==='trust'?(o[v.ch]?'Nicht mehr bevorzugen':'Kanal bevorzugen'):'Kanal ausblenden'}}
+ else if(act==='export'){try{await navigator.clipboard.writeText($('#ie').value);toast('Kopiert.')}catch(_){$('#ie').select();toast('Bitte manuell kopieren, der Text ist markiert.')}}
+ else if(act==='import'){try{const o=JSON.parse($('#ie').value);if(o.set)S.set=Object.assign({},DEF.set,o.set);if(Array.isArray(o.topics))S.topics=o.topics;if(o.trusted)S.trusted=o.trusted;if(o.blocked)S.blocked=o.blocked;S.cache={};S.edition=null;save();closeAll();refresh(true)}catch(_){toast('Der Text ist kein gültiger Export.')}}
+ else if(act==='clear'){S.cache={};S.reviews={};S.seen={};S.edition=null;save();closeAll();toast('Zurückgesetzt.')}
+});
+document.addEventListener('input',e=>{if(e.target.closest('#tps'))costHint()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='wf'){S.keys.yt=$('#wk').value.trim();if(!S.keys.yt){toast('Bitte einen YouTube-Schlüssel einfügen.');return}save();refresh(true)}else if(e.target.id==='sf')saveSettings()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(!$('#pl').hidden||!$('#dlg').hidden))closeAll();else if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.card[data-open]')){e.preventDefault();openPlayer(e.target.dataset.open)}});
+for(const id of ['#pl','#dlg'])$(id).addEventListener('click',e=>{if(e.target===e.currentTarget)closeAll()});
+
+render();
+if(S.keys.yt)refresh(false);
+}
+</script>
+</body>
+</html>
